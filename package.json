@@ -1,0 +1,19 @@
+{
+  "name": "dev-tinder",
+  "version": "1.0.0",
+  "description": "dev tinder",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "npm run start",
+    "start":"nodemon run start"
+  },
+  "author": "vignesh",
+  "license": "ISC",
+  "keywords": [
+    "Node",
+    "js"
+  ],
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
