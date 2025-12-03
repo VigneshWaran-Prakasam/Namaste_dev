@@ -1,6 +1,7 @@
 const JWT = require('jsonwebtoken');
 const User=require("../models/user.model");
 
+
 const userAuth = (async (req, res, next) => {
     try {
         let cookie = req.cookies;
@@ -10,7 +11,7 @@ const userAuth = (async (req, res, next) => {
         const decoded = await JWT.verify(cookie.token, "V2i8g0n8");
         const user = await User.findById({ _id: decoded._id });
         if (!user) {
-            throw new Error("User does not exist !");
+            throw new Error("User does not exists !");
         }
         req.user=user;
         next();
