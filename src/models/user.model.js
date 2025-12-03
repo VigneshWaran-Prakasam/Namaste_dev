@@ -20,7 +20,7 @@ const userSchema = mongoose.Schema({
         lowercase:true,
         trim:true,
         validate(value){
-            if(!validator(value)){
+            if(!validator.isEmail(value)){
                 throw new Error("Email id is not valid!",+emailId);
             }
         }
