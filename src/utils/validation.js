@@ -1,5 +1,5 @@
 const validator = require("validator");
-const validate=function(data){
+const validate=async function(data){
     // when ever  the data come in payload dont belive, better way validate the incoming
     //payload 
     let {firstName,lastName,emailId,password}=data;
@@ -17,4 +17,12 @@ const validate=function(data){
     }
 
 }
-module.exports=validate;
+
+const profileValidation = async function(data){
+const isAllowedToEditField = ["firstName","lastName","age","skill","about","gender","photoUrl"];
+const allowedFields= Object.keys(data).every((k)=>isAllowedToEditField.includes(k));
+return allowedFields;
+
+
+}
+module.exports={validate,profileValidation};

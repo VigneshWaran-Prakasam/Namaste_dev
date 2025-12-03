@@ -2,10 +2,10 @@ const express = require("express");
 const User = require("../models/user.model");
 const bcrypt = require("bcrypt");
 const validate = require('../utils/validation');
-const router = express.Router();
+const authrouter = express.Router();
 const auth = require("../middleware/auth");
 
-router.post("/signup", async(req,res) => {
+authrouter.post("/signup", async(req,res) => {
     try {
         let data = req.body;
         const {password,emailId}=data;
@@ -37,7 +37,7 @@ router.post("/signup", async(req,res) => {
         res.status(500).json(`Error :${err.message}`);
     }
 })
-router.post("/login",async(req,res)=>{
+authrouter.post("/login",async(req,res)=>{
     try{
         let {emailId,password}= req.body;  
         let checkUser = await User.findOne({emailId});
@@ -59,9 +59,9 @@ router.post("/login",async(req,res)=>{
     
 })
 
-router.post("/logout",auth,async(req,res)=>{
+authrouter.post("/logout",auth,async(req,res)=>{
     try{
-       const result = res.cookie("token",null,{expires:new Date(Date.now())});
+       res.cookie("token",null,{expires:new Date(Date.now())});
        res.status(200).send("logout successfully !");
 
     }catch(err){
@@ -71,4 +71,4 @@ router.post("/logout",auth,async(req,res)=>{
    
     
 })
-module.exports=router
+module.exports=authrouter;

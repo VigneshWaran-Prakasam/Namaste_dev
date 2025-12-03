@@ -79,6 +79,5 @@ userSchema.methods.verifyPassword = async function(uiPassword) {
 
 }
 
-
 const userModel =mongoose.model("user",userSchema);
 module.exports= userModel;

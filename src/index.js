@@ -1,13 +1,16 @@
 const auth = require("./middleware/auth");
 const express = require("express");
 const db = require("./config/database");
-const router =require("./routers/authRouter");
+const authrouter =require("./routers/authRouter");
+const profilerouter = require("./routers/profileRouter");
+
 const cookieParser = require('cookie-parser');
 
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
-app.use("/",router);
+app.use("/",authrouter);
+app.use("/",profilerouter);
 
 db().then(() => {
     console.log("DB is connected!");
